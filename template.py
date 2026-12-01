@@ -2,26 +2,32 @@ import sys
 import time
 
 
-def dag_read_input(lines):
+class Dag:
+  def __init__(self, lines):
+    self.values = self.dag_read_input(lines)
 
-  return values
-  
-def dag(values, part2):
-  if not part2:
-    answer = 
-  if part2:
-    answer = 
-  return answer
+  def dag_read_input(self, lines):
+    return lines
+
+  def part1(self):
+    return 0
+
+  def part2(self):
+    return 0
+
 
 def main():
   start_time = time.time()
   filename = sys.argv[1]
-  with open(filename, "r") as file:
-    lines = file.read().split('\n')
 
-  print("part 1:",dag(dag_read_input(lines), False))
-  print("part 2:",dag(dag_read_input(lines), True))
+  with open(filename, "r") as file:
+    lines = file.read().splitlines()
+
+  dag = Dag(lines)
+  print("part 1:", dag.part1())
+  print("part 2:", dag.part2())
   print("Execution time: %s seconds" % (time.time() - start_time))
+
 
 if __name__ == "__main__":
   main()
