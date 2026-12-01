@@ -21,7 +21,7 @@ def main():
   filename = sys.argv[1]
 
   with open(filename, "r") as file:
-    lines = file.read().splitlines()
+    lines = file.read().split('\n')
 
   dag = Dag(lines)
   print("part 1:", dag.part1())
