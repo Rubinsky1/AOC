@@ -6,12 +6,24 @@ class Dag4:
   def __init__(self, lines):
     self.sequence, self.boards, self.marked_boards = self.dag_read_input(lines)
     self.won_boards = [False] * len(self.boards)
+ 
   def dag_read_input(self, lines):
-    sequence = lines[0].split(',')
-    boards = [line.split('\n') for line in lines[1:]]
-    boards = [[row.split() for row in board] for board in boards]
+    sequence = list(map(int, lines[0].split(',')))
+    boards = [
+      [list(map(int, row.split())) for row in block.splitlines()]
+      for block in lines[1:] if block.strip()
+    ]
     marked_boards = [[[False for _ in row] for row in board] for board in boards]
     return sequence, boards, marked_boards
+
+ 
+  def reset_state(self):
+    self.marked_boards = [
+      [[False for _ in row] for row in board]
+      for board in self.boards
+    ]
+    self.won_boards = [False] * len(self.boards)
+
 
   def check_winner(self, marked_board):
     for row in marked_board:
@@ -23,14 +35,15 @@ class Dag4:
     return False
 
   def count_unmarked(self, board, marked_board):
-    sum = 0
+    total = 0
     for row_index, row in enumerate(marked_board):
         for col_index, value in enumerate(row):
             if not value:
-                sum+= int(board[row_index][col_index])
-    return sum
+              total += board[row_index][col_index]
+    return total
 
   def part1(self):
+    self.reset_state()
     for number in self.sequence:
       for board_index, board in enumerate(self.boards):
         for row_index, row in enumerate(board):
@@ -38,13 +51,16 @@ class Dag4:
             if value == number:
               self.marked_boards[board_index][row_index][col_index] = True
               if self.check_winner(self.marked_boards[board_index]):
-                sum = self.count_unmarked(self.boards[board_index], self.marked_boards[board_index])
-                return sum * int(number)
+                total = self.count_unmarked(self.boards[board_index], self.marked_boards[board_index])
+                return total * number
     return 0
 
   def part2(self):
+    self.reset_state()
     for number in self.sequence:
       for board_index, board in enumerate(self.boards):
+        if self.won_boards[board_index]:
+          continue
         for row_index, row in enumerate(board):
           for col_index, value in enumerate(row):
             if value == number:
@@ -52,8 +68,8 @@ class Dag4:
               if self.check_winner(self.marked_boards[board_index]):
                 self.won_boards[board_index] = True
                 if all(self.won_boards):
-                    sum = self.count_unmarked(self.boards[board_index], self.marked_boards[board_index])
-                    return sum * int(number)
+                    total = self.count_unmarked(self.boards[board_index], self.marked_boards[board_index])
+                    return total * number
     return 0
 
 
