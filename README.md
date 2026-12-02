@@ -1,3 +1,34 @@
+<div align="center">
+	<img src="assets/aoc-stars.svg" alt="Twinkelende sterrenhemel" width="100%">
+	<h1>Advent of Code</h1>
+	<p><strong>Jaarlijkse puzzels, oplossingen en een groeiende verzameling sterren.</strong></p>
+</div>
+
+## Huidig seizoen: 2026
+
+| Dag | Sterren | Regels code | Runtime |
+|:---:|:---:|---:|---:|
+| 01 | ⭐⭐ | 29 | 0.0006 s |
+| 02 | ⭐⭐ | 66 | — |
+
+## Voortgang per jaar
+
+| Jaar | Opgeloste dagen |
+|:---:|---|
+| 2026 | 01 ⭐⭐ · 02 ⭐⭐ |
+| 2025 | 01–12 ⭐⭐ |
+| 2024 | 01–13 ⭐⭐ · 14 ⭐ |
+| 2023 | 01 ⭐⭐ · 02 ⭐⭐ · 04 ⭐ · 06–09 ⭐⭐ · 10 ⭐ · 23 ⭐⭐ · 25 ⭐⭐ |
+| 2022 | 01–06 ⭐⭐ · 08 ⭐⭐ · 09 ⭐ |
+| 2021 | 01–10 ⭐⭐ |
+| 2016 | 01 ⭐⭐ |
+| 2015 | 01–03 ⭐⭐ · 05–06 ⭐⭐ |
+
+<details>
+<summary>Volledig archief met regels code en runtimes</summary>
+
+De oorspronkelijke dag-voor-dag-overzichten blijven hieronder bewaard.
+
 | opdracht | 2024 | aantal regels | tijd | 2025 | aantal regels | tijd | 2026 | aantal regels | tijd | 
 |----------|----------|----------|----------|----------|----------|----------|----------|----------|----------|
 |    1     |     ⭐⭐  |          |          |  ⭐⭐   |    29    |   0.054  |   ⭐⭐  |   29     |  0.0006  |
@@ -81,6 +112,7 @@
 |    23    |          |          |          |          |          |          |          |          |          |
 |    24    |          |          |          |          |          |          |          |          |          |
 |    25    |          |          |          |          |          |          |          |          |          |
+</details>
 
 | opdracht | 2015 | aantal regels | tijd | 2016 | aantal regels | tijd | 2017 | aantal regels | tijd | 
 |----------|----------|----------|----------|----------|----------|----------|----------|----------|----------|
